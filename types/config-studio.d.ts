@@ -629,6 +629,7 @@ export interface VanillaScrollAreaConfig {
   minHeight?: string | number;
   height?: string | number;
   horizontalWheel?: boolean;
+  fillHeight?: boolean;
   className?: string;
   contentClassName?: string;
 }
