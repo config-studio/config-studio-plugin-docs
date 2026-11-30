@@ -200,6 +200,13 @@ export interface ContextMenuTarget {
   path?: string;
   name?: string;
   ext?: string;
+  isDir?: boolean;
+  currentDir?: string;
+  root?: string;
+  rootId?: string;
+  isRoot?: boolean;
+  selectedPaths?: string[];
+  selectedItems?: Array<{ path: string; name: string; isDir: boolean; root?: string }>;
 }
 
 export interface ContextMenuItemDef {
