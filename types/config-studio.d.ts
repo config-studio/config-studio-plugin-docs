@@ -586,6 +586,89 @@ export interface VanillaDropdownController {
   destroy: () => void;
 }
 
+export interface VanillaCheckboxConfig {
+  checked?: boolean;
+  indeterminate?: boolean;
+  onChange?: (checked: boolean) => void;
+  label?: string;
+  description?: string;
+  size?: 'sm' | 'md';
+  disabled?: boolean;
+  className?: string;
+  id?: string;
+}
+
+export interface VanillaCheckboxController {
+  getChecked: () => boolean;
+  setChecked: (checked: boolean) => void;
+  setIndeterminate: (indeterminate: boolean) => void;
+  setDisabled: (disabled: boolean) => void;
+  destroy: () => void;
+}
+
+export interface VanillaToggleConfig {
+  checked?: boolean;
+  onChange?: (checked: boolean) => void;
+  label?: string;
+  description?: string;
+  size?: 'sm' | 'md';
+  disabled?: boolean;
+  className?: string;
+}
+
+export interface VanillaToggleController {
+  getChecked: () => boolean;
+  setChecked: (checked: boolean) => void;
+  setDisabled: (disabled: boolean) => void;
+  destroy: () => void;
+}
+
+export interface VanillaScrollAreaConfig {
+  orientation?: 'vertical' | 'horizontal' | 'both';
+  maxHeight?: string | number;
+  minHeight?: string | number;
+  height?: string | number;
+  horizontalWheel?: boolean;
+  className?: string;
+  contentClassName?: string;
+}
+
+export interface VanillaScrollAreaController {
+  contentEl: HTMLElement;
+  destroy: () => void;
+}
+
+export interface VanillaModalConfig {
+  id?: string;
+  title?: string;
+  subtitle?: string;
+  badgeText?: string;
+  size?: 'sm' | 'md' | 'lg' | 'xl' | 'xxl' | 'fullscreen';
+  height?: 'auto' | 'fixed' | 'full';
+  allowMaximize?: boolean;
+  defaultMaximized?: boolean;
+  closeOnBackdrop?: boolean;
+  closeOnEscape?: boolean;
+  scrollable?: boolean;
+  orientation?: 'vertical' | 'horizontal' | 'both';
+  bodyClassName?: string;
+  footerJustify?: 'between' | 'end' | 'start';
+  showFooter?: boolean;
+  onClose?: () => void;
+}
+
+export interface VanillaModalController {
+  bodyEl: HTMLElement;
+  subHeaderEl: HTMLElement;
+  headerActionsEl: HTMLElement;
+  footerEl: HTMLElement;
+  setTitle: (title: string) => void;
+  setSubtitle: (subtitle?: string) => void;
+  setShowFooter: (show: boolean) => void;
+  close: () => void;
+  destroy: () => void;
+}
+
 export interface FleetServerNode {
   id: string;
   name: string;
@@ -608,6 +691,10 @@ export interface FleetManagerService {
 export interface UIAPI {
   toast(message: string, type?: 'info' | 'success' | 'error' | 'warning', title?: string): void;
   renderDropdown(container: HTMLElement, config: VanillaDropdownConfig): VanillaDropdownController;
+  renderCheckbox(container: HTMLElement, config: VanillaCheckboxConfig): VanillaCheckboxController;
+  renderToggle(container: HTMLElement, config: VanillaToggleConfig): VanillaToggleController;
+  renderScrollArea(container: HTMLElement, config?: VanillaScrollAreaConfig): VanillaScrollAreaController;
+  renderModal(config: VanillaModalConfig): VanillaModalController;
 }
 
 export interface LogEntryItem {

@@ -360,6 +360,40 @@ console.log('Текущее значение:', controller.getValue());
 // controller.destroy(); // При размонтировании
 ```
 
+### Фирменные контролы (`ui.renderCheckbox`, `ui.renderToggle`, `ui.renderScrollArea`, `ui.renderModal`)
+Запрещено использовать браузерные `<input type="checkbox">` и самописные оверлеи/скроллбары — вместо них плагины монтируют компоненты дизайн-системы `@config-studio/ui`:
+
+```javascript
+// Чекбокс и тумблер
+const chk = window.ConfigStudio.ui.renderCheckbox(chkContainer, {
+  checked: true,
+  label: 'Автоматический TLS',
+  size: 'sm',
+  onChange: (checked) => console.log(checked)
+});
+
+const sw = window.ConfigStudio.ui.renderToggle(toggleContainer, {
+  checked: false,
+  label: 'sudo',
+  size: 'sm',
+  onChange: (checked) => console.log(checked)
+});
+
+// Каноническое модальное окно (size: sm | md | lg | xl | xxl | fullscreen)
+const modal = window.ConfigStudio.ui.renderModal({
+  id: 'my-modal',
+  title: 'Матрица служб',
+  size: 'xxl',
+  height: 'full',
+  allowMaximize: true
+});
+modal.bodyEl.innerHTML = '<div id="table-host"></div>';
+
+// Скролл-область (<ScrollArea>)
+const scroller = window.ConfigStudio.ui.renderScrollArea(scrollHost, { orientation: 'both' });
+scroller.contentEl.innerHTML = '<pre>...</pre>';
+```
+
 ### Всплывающие тосты (`ui.toast`)
 ```javascript
 window.ConfigStudio.ui.toast('Настройки успешно сохранены', 'success', 'Синхронизация');
