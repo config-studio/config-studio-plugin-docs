@@ -475,6 +475,48 @@ const copyBtn = window.ConfigStudio.ui.renderCopyButton(copyHost, {
 });
 ```
 
+### Отображение, метрики и структура *(v2.3.17+)*
+`renderStatusBadge`, `renderStatusDot`, `renderPillTabs`, `renderCallout`, `renderEmptyState`, `renderProgressBar`, `renderStatCard`, `renderFilterBar`, `renderCodeBlock`, `renderCollapsible`:
+
+```javascript
+const filterBar = window.ConfigStudio.ui.renderFilterBar(barHost, {
+  searchPlaceholder: 'Фильтр юнитов...',
+  tabs: [
+    { id: 'all', label: 'Все', badge: 24 },
+    { id: 'failed', label: 'С ошибкой', badge: 2, badgeColor: 'red' },
+  ],
+  activeTabId: 'all',
+  countText: '24 юнита',
+  onSearchChange: (q) => reload(q),
+  onTabChange: (tab) => setFilter(tab),
+});
+
+const cpuCard = window.ConfigStudio.ui.renderStatCard(statHost, {
+  label: 'CPU Load',
+  value: '42.5%',
+  progress: 42.5,
+  progressVariant: 'auto',
+  metaLeft: 'Load Avg:',
+  metaRight: '0.42, 0.38, 0.31',
+});
+
+const yamlBlock = window.ConfigStudio.ui.renderCodeBlock(codeHost, {
+  title: 'Предпросмотр YAML',
+  language: 'yaml',
+  code: yamlText,
+  copyable: true,
+  showLineNumbers: true,
+  maxHeight: '260px',
+});
+
+const extra = window.ConfigStudio.ui.renderCollapsible(sectionHost, {
+  title: 'Расширенные параметры SSH',
+  badgeText: '3 опции',
+  variant: 'subtle',
+});
+extra.contentEl.appendChild(customFormEl);
+```
+
 ---
 
 ## 9. Встроенная мультиязычность и переводы (`i18n`)

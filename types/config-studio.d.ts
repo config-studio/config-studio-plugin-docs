@@ -982,6 +982,216 @@ export interface VanillaFormFieldController {
   destroy: () => void;
 }
 
+export type VanillaStatusBadgeVariant = 'success' | 'warning' | 'error' | 'critical' | 'info' | 'accent' | 'neutral';
+export type VanillaStatusDotType =
+  | 'online'
+  | 'connected'
+  | 'offline'
+  | 'disconnected'
+  | 'warning'
+  | 'warn'
+  | 'connecting'
+  | 'error'
+  | 'idle'
+  | 'neutral'
+  | 'green'
+  | 'amber'
+  | 'red'
+  | 'gray';
+
+export interface VanillaStatusBadgeConfig {
+  text: string;
+  status?: VanillaStatusBadgeVariant;
+  size?: 'xs' | 'sm' | 'md';
+  dot?: boolean | VanillaStatusDotType;
+  count?: number | string;
+  iconHtml?: string;
+  className?: string;
+}
+
+export interface VanillaStatusBadgeController {
+  update: (partial: Partial<VanillaStatusBadgeConfig>) => void;
+  setStatus: (status: VanillaStatusBadgeVariant, text?: string) => void;
+  destroy: () => void;
+}
+
+export interface VanillaStatusDotConfig {
+  status?: VanillaStatusDotType;
+  size?: 'xs' | 'sm' | 'md';
+  pulse?: boolean;
+  ping?: boolean;
+  title?: string;
+  className?: string;
+}
+
+export interface VanillaStatusDotController {
+  setStatus: (status: VanillaStatusDotType, title?: string) => void;
+  update: (partial: Partial<VanillaStatusDotConfig>) => void;
+  destroy: () => void;
+}
+
+export interface VanillaPillTabItem {
+  id: string;
+  label: string;
+  iconHtml?: string;
+  badge?: string | number;
+  badgeColor?: 'accent' | 'red' | 'amber' | 'emerald' | 'gray';
+  statusDot?: VanillaStatusDotType;
+  disabled?: boolean;
+}
+
+export interface VanillaPillTabsConfig {
+  items: VanillaPillTabItem[];
+  activeId: string;
+  variant?: 'files' | 'filters' | 'dock' | 'segmented';
+  size?: 'sm' | 'md';
+  className?: string;
+  onChange?: (id: string) => void;
+}
+
+export interface VanillaPillTabsController {
+  setActiveId: (id: string) => void;
+  setItems: (items: VanillaPillTabItem[]) => void;
+  destroy: () => void;
+}
+
+export interface VanillaCalloutConfig {
+  variant?: 'info' | 'success' | 'warning' | 'error' | 'critical' | 'accent' | 'neutral';
+  title?: string;
+  message?: string;
+  html?: string;
+  actions?: VanillaActionButton[];
+  closable?: boolean;
+  onClose?: () => void;
+  className?: string;
+}
+
+export interface VanillaCalloutController {
+  update: (partial: Partial<VanillaCalloutConfig>) => void;
+  destroy: () => void;
+}
+
+export interface VanillaEmptyStateConfig {
+  title?: string;
+  description?: string;
+  iconHtml?: string;
+  loading?: boolean;
+  loadingText?: string;
+  bordered?: boolean;
+  actions?: VanillaActionButton[];
+  className?: string;
+}
+
+export interface VanillaEmptyStateController {
+  update: (partial: Partial<VanillaEmptyStateConfig>) => void;
+  setLoading: (loading: boolean) => void;
+  destroy: () => void;
+}
+
+export type VanillaProgressBarVariant = 'accent' | 'success' | 'warning' | 'error' | 'info' | 'auto';
+export type VanillaStatCardTone = 'neutral' | 'accent' | 'success' | 'warning' | 'error' | 'info';
+
+export interface VanillaProgressBarConfig {
+  value: number;
+  max?: number;
+  label?: string;
+  valueLabel?: string;
+  showValue?: boolean;
+  variant?: VanillaProgressBarVariant;
+  size?: 'xs' | 'sm' | 'md';
+  warnThreshold?: number;
+  criticalThreshold?: number;
+  className?: string;
+}
+
+export interface VanillaProgressBarController {
+  setValue: (value: number, valueLabel?: string) => void;
+  update: (partial: Partial<VanillaProgressBarConfig>) => void;
+  destroy: () => void;
+}
+
+export interface VanillaStatCardConfig {
+  label: string;
+  value: string | number;
+  iconHtml?: string;
+  subtitle?: string;
+  metaLeft?: string;
+  metaRight?: string;
+  tone?: VanillaStatCardTone;
+  progress?: number;
+  progressVariant?: VanillaProgressBarVariant;
+  dense?: boolean;
+  interactive?: boolean;
+  onClick?: () => void;
+  className?: string;
+}
+
+export interface VanillaStatCardController {
+  update: (partial: Partial<VanillaStatCardConfig>) => void;
+  destroy: () => void;
+}
+
+export interface VanillaFilterBarConfig {
+  searchValue?: string;
+  searchPlaceholder?: string;
+  onSearchChange?: (value: string) => void;
+  tabs?: VanillaPillTabItem[];
+  activeTabId?: string;
+  onTabChange?: (id: string) => void;
+  countText?: string;
+  actions?: VanillaActionButton[];
+  className?: string;
+}
+
+export interface VanillaFilterBarController {
+  setSearchValue: (value: string) => void;
+  setActiveTabId: (id: string) => void;
+  setCountText: (text: string) => void;
+  update: (partial: Partial<VanillaFilterBarConfig>) => void;
+  destroy: () => void;
+}
+
+export interface VanillaCodeBlockConfig {
+  code: string;
+  title?: string;
+  language?: string;
+  copyable?: boolean;
+  wrap?: boolean;
+  maxHeight?: string | number;
+  showLineNumbers?: boolean;
+  highlightPrefix?: string;
+  variant?: 'default' | 'error' | 'warning';
+  className?: string;
+}
+
+export interface VanillaCodeBlockController {
+  setCode: (code: string) => void;
+  update: (partial: Partial<VanillaCodeBlockConfig>) => void;
+  destroy: () => void;
+}
+
+export interface VanillaCollapsibleConfig {
+  title: string;
+  subtitle?: string;
+  badgeText?: string;
+  iconHtml?: string;
+  defaultOpen?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  variant?: 'card' | 'subtle' | 'ghost';
+  dense?: boolean;
+  className?: string;
+  bodyClassName?: string;
+}
+
+export interface VanillaCollapsibleController {
+  contentEl: HTMLElement;
+  setOpen: (open: boolean) => void;
+  isOpen: () => boolean;
+  update: (partial: Partial<VanillaCollapsibleConfig>) => void;
+  destroy: () => void;
+}
+
 export interface FleetServerNode {
   id: string;
   name: string;
@@ -1018,6 +1228,16 @@ export interface UIAPI {
   renderButton(container: HTMLElement, config?: VanillaButtonConfig): VanillaButtonController;
   renderCopyButton(container: HTMLElement, config: VanillaCopyButtonConfig): VanillaCopyButtonController;
   renderFormField(container: HTMLElement, config?: VanillaFormFieldConfig): VanillaFormFieldController;
+  renderStatusBadge(container: HTMLElement, config: VanillaStatusBadgeConfig): VanillaStatusBadgeController;
+  renderStatusDot(container: HTMLElement, config?: VanillaStatusDotConfig): VanillaStatusDotController;
+  renderPillTabs(container: HTMLElement, config: VanillaPillTabsConfig): VanillaPillTabsController;
+  renderCallout(container: HTMLElement, config: VanillaCalloutConfig): VanillaCalloutController;
+  renderEmptyState(container: HTMLElement, config?: VanillaEmptyStateConfig): VanillaEmptyStateController;
+  renderProgressBar(container: HTMLElement, config: VanillaProgressBarConfig): VanillaProgressBarController;
+  renderStatCard(container: HTMLElement, config: VanillaStatCardConfig): VanillaStatCardController;
+  renderFilterBar(container: HTMLElement, config?: VanillaFilterBarConfig): VanillaFilterBarController;
+  renderCodeBlock(container: HTMLElement, config: VanillaCodeBlockConfig): VanillaCodeBlockController;
+  renderCollapsible(container: HTMLElement, config: VanillaCollapsibleConfig): VanillaCollapsibleController;
 }
 
 export interface LogEntryItem {
