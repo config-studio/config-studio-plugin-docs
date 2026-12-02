@@ -64,7 +64,8 @@
 ## 📁 Структура этого репозитория
 
 - `docs/` — подробные руководства и спецификации (главы 1–7).
-- `types/` — файл TypeScript-типизации [`config-studio.d.ts`](types/config-studio.d.ts) для автокомплита в вашей IDE (VS Code / WebStorm / Cursor).
+- `types/` — файл TypeScript-типизации [`config-studio.d.ts`](types/config-studio.d.ts) (также публикуется прямо из этого репозитория как npm-пакет `@config-studio/plugin-sdk`: `"github:config-studio/config-studio-plugin-docs#v2.3.18"`).
+- `src/` / `dist/` — исходники и готовый бандл `@config-studio/plugin-sdk` (`getCS`, `requireCS`, `escapeHtml`, `shellQuote`, `encodeUtf8Base64`, `decodeUtf8Base64` + все типы `window.ConfigStudio`).
 - `template/` — готовый boilerplate-шаблон для быстрого старта нового плагина.
 - `examples/` — рабочие примеры плагинов:
   - [`hello-world`](examples/hello-world) — базовый пример взаимодействия с интерфейсом и тулбаром.

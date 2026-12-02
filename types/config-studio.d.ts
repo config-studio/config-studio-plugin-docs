@@ -308,6 +308,31 @@ export interface ExecResponse {
   error?: string;
 }
 
+export interface ExecTarget {
+  mode: 'local' | 'ssh' | 'agent';
+  label: string;
+  hostId?: string;
+  agentUrl?: string;
+}
+
+export interface TargetExecOutput {
+  exitCode: number;
+  stdout: string;
+  stderr: string;
+  durationMs?: number;
+  error?: string;
+}
+
+export interface TargetsAPI {
+  list(pluginId?: string, opts?: { localLabel?: string }): Promise<ExecTarget[]>;
+  exec(
+    pluginId: string,
+    target: ExecTarget,
+    command: string,
+    opts?: { timeoutSec?: number; cwd?: string }
+  ): Promise<TargetExecOutput>;
+}
+
 export interface ProcessInfo {
   id: string;
   pluginId: string;
@@ -551,10 +576,13 @@ export interface SSHHostService {
 export interface VanillaDropdownOption {
   value: string | number;
   label: string;
-  icon?: string;
+  subtitle?: string;
+  group?: string;
+  icon?: any;
   badge?: string;
+  badgeColor?: 'default' | 'green' | 'blue' | 'purple' | 'amber' | 'rose' | string;
   badgeVariant?: 'default' | 'success' | 'warning' | 'danger' | 'info';
-  statusDot?: 'online' | 'offline' | 'warn';
+  statusDot?: VanillaStatusDotType;
   secondaryText?: string;
   disabled?: boolean;
 }
@@ -564,6 +592,7 @@ export interface VanillaDropdownConfig {
   value?: string | number | null;
   onChange?: (val: any, opt?: VanillaDropdownOption) => void;
   placeholder?: string;
+  accentColor?: string;
   searchable?: boolean;
   searchPlaceholder?: string;
   label?: string;
@@ -1325,6 +1354,7 @@ export interface ConfigStudioAPI {
 
   // Host Commands & Background Processes
   exec(req: ExecRequest): Promise<ExecResponse>;
+  targets: TargetsAPI;
   startProcess(req: StartProcessRequest): Promise<ProcessInfo>;
   stopProcess(processId: string): Promise<void>;
 

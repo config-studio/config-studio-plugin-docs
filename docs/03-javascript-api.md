@@ -689,8 +689,24 @@ const proc = await window.ConfigStudio.startProcess({
   port: 8085
 });
 
-// Завершение процесса
+  // Завершение процесса
 await window.ConfigStudio.stopProcess(proc.id);
+```
+
+### Единое исполнение по целям (`targets.list` / `targets.exec`, Core `v2.3.18+`)
+Для плагинов, работающих одновременно с локальной машиной, SSH-хостами и удалёнными агентами флота:
+
+```typescript
+import { getCS, shellQuote, type ExecTarget } from '@config-studio/plugin-sdk';
+
+const cs = getCS();
+if (cs) {
+  const targets: ExecTarget[] = await cs.targets.list('my-plugin', {
+    localLabel: 'Локальная машина (Local)',
+  });
+  const res = await cs.targets.exec('my-plugin', targets[0], `systemctl status ${shellQuote('nginx')}`);
+  if (res.exitCode === 0) console.log(res.stdout);
+}
 ```
 
 ---
