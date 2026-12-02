@@ -188,6 +188,7 @@ export interface ToolbarButtonDef {
   fileMatches?: string[];
   options?: SplitActionOption[];
   activeOptionId?: string;
+  visible?: (file?: OpenFile | null) => boolean;
   onSelectOption?: (optionId: string) => void;
   visible?: (file?: OpenFile | null) => boolean;
   onClick: (selectedOptionId?: string) => void | Promise<void>;
@@ -1386,8 +1387,8 @@ export interface ConfigStudioAPI {
   ui: UIAPI;
 
   // System & Helpers
-  showNotification(message: string, type?: 'info' | 'success' | 'error'): void;
-  showToast(message: string, type?: 'info' | 'success' | 'error'): void;
+  showNotification(message: string, type?: 'info' | 'success' | 'error' | 'warning'): void;
+  showToast(message: string, type?: 'info' | 'success' | 'error' | 'warning'): void;
   setRemoteEndpoint(url: string | null, token?: string): void;
   onFileOpen(callback: (file: OpenFile) => void): void;
   onFileSave(callback: (file: OpenFile) => void): void;
