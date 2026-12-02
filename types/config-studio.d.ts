@@ -828,6 +828,160 @@ export interface VanillaListController {
   destroy: () => void;
 }
 
+export interface VanillaConfirmConfig {
+  title?: string;
+  message: string;
+  confirmText?: string;
+  cancelText?: string;
+  variant?: 'danger' | 'warning' | 'primary';
+}
+
+export interface VanillaPromptConfig {
+  title?: string;
+  message?: string;
+  label?: string;
+  placeholder?: string;
+  defaultValue?: string;
+  multiline?: boolean;
+  rows?: number;
+  type?: 'text' | 'password' | 'email' | 'url' | 'number';
+  required?: boolean;
+  requiredMessage?: string;
+  validate?: (value: string) => string | undefined | null | Promise<string | undefined | null>;
+  confirmText?: string;
+  cancelText?: string;
+  variant?: 'primary' | 'danger' | 'warning';
+  size?: 'sm' | 'md' | 'lg' | 'xl' | 'xxl' | 'fullscreen';
+}
+
+export interface VanillaInputConfig {
+  id?: string;
+  value?: string;
+  label?: string;
+  description?: string;
+  error?: string;
+  placeholder?: string;
+  type?: 'text' | 'password' | 'email' | 'url' | 'number' | 'search';
+  peekable?: boolean;
+  copyable?: boolean;
+  disabled?: boolean;
+  readOnly?: boolean;
+  className?: string;
+  onChange?: (value: string) => void;
+  onEnter?: (value: string) => void;
+}
+
+export interface VanillaInputController {
+  getValue: () => string;
+  setValue: (value: string) => void;
+  setError: (error?: string) => void;
+  setDisabled: (disabled: boolean) => void;
+  focus: () => void;
+  destroy: () => void;
+}
+
+export interface VanillaTextareaConfig {
+  id?: string;
+  value?: string;
+  label?: string;
+  description?: string;
+  error?: string;
+  placeholder?: string;
+  rows?: number;
+  disabled?: boolean;
+  readOnly?: boolean;
+  className?: string;
+  onChange?: (value: string) => void;
+}
+
+export interface VanillaTextareaController {
+  getValue: () => string;
+  setValue: (value: string) => void;
+  setError: (error?: string) => void;
+  setDisabled: (disabled: boolean) => void;
+  focus: () => void;
+  destroy: () => void;
+}
+
+export interface VanillaSearchInputConfig {
+  value?: string;
+  placeholder?: string;
+  disabled?: boolean;
+  className?: string;
+  inputClassName?: string;
+  onChange?: (value: string) => void;
+  onClear?: () => void;
+}
+
+export interface VanillaSearchInputController {
+  getValue: () => string;
+  setValue: (value: string) => void;
+  setDisabled: (disabled: boolean) => void;
+  focus: () => void;
+  destroy: () => void;
+}
+
+export interface VanillaButtonConfig {
+  label?: string;
+  html?: string;
+  iconHtml?: string;
+  rightIconHtml?: string;
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  loading?: boolean;
+  disabled?: boolean;
+  title?: string;
+  type?: 'button' | 'submit' | 'reset';
+  className?: string;
+  onClick?: () => void;
+}
+
+export interface VanillaButtonController {
+  setLabel: (label: string) => void;
+  setLoading: (loading: boolean) => void;
+  setDisabled: (disabled: boolean) => void;
+  setVariant: (variant: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger') => void;
+  destroy: () => void;
+}
+
+export interface VanillaCopyButtonConfig {
+  value: string | (() => string);
+  label?: string;
+  copiedLabel?: string;
+  title?: string;
+  copiedTitle?: string;
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'icon';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  disabled?: boolean;
+  className?: string;
+  onCopied?: (text: string) => void;
+}
+
+export interface VanillaCopyButtonController {
+  setValue: (value: string | (() => string)) => void;
+  setDisabled: (disabled: boolean) => void;
+  destroy: () => void;
+}
+
+export interface VanillaFormFieldConfig {
+  label?: string;
+  required?: boolean;
+  hint?: string;
+  description?: string;
+  error?: string;
+  rightSlotHtml?: string;
+  htmlFor?: string;
+  className?: string;
+}
+
+export interface VanillaFormFieldController {
+  contentEl: HTMLElement;
+  setLabel: (label?: string) => void;
+  setError: (error?: string) => void;
+  setHint: (hint?: string) => void;
+  destroy: () => void;
+}
+
 export interface FleetServerNode {
   id: string;
   name: string;
@@ -849,6 +1003,8 @@ export interface FleetManagerService {
 
 export interface UIAPI {
   toast(message: string, type?: 'info' | 'success' | 'error' | 'warning', title?: string): void;
+  confirm(config: VanillaConfirmConfig): Promise<boolean>;
+  prompt(config: VanillaPromptConfig): Promise<string | null>;
   renderDropdown(container: HTMLElement, config: VanillaDropdownConfig): VanillaDropdownController;
   renderCheckbox(container: HTMLElement, config: VanillaCheckboxConfig): VanillaCheckboxController;
   renderToggle(container: HTMLElement, config: VanillaToggleConfig): VanillaToggleController;
@@ -856,6 +1012,12 @@ export interface UIAPI {
   renderModal(config: VanillaModalConfig): VanillaModalController;
   renderTable<T = any>(container: HTMLElement, config: VanillaTableConfig<T>): VanillaTableController<T>;
   renderList(container: HTMLElement, config: VanillaListConfig): VanillaListController;
+  renderInput(container: HTMLElement, config?: VanillaInputConfig): VanillaInputController;
+  renderTextarea(container: HTMLElement, config?: VanillaTextareaConfig): VanillaTextareaController;
+  renderSearchInput(container: HTMLElement, config?: VanillaSearchInputConfig): VanillaSearchInputController;
+  renderButton(container: HTMLElement, config?: VanillaButtonConfig): VanillaButtonController;
+  renderCopyButton(container: HTMLElement, config: VanillaCopyButtonConfig): VanillaCopyButtonController;
+  renderFormField(container: HTMLElement, config?: VanillaFormFieldConfig): VanillaFormFieldController;
 }
 
 export interface LogEntryItem {

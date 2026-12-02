@@ -421,9 +421,58 @@ const listCtrl = window.ConfigStudio.ui.renderList(listHost, {
 });
 ```
 
-### Всплывающие тосты (`ui.toast`)
+### Всплывающие тосты и диалоги (`ui.toast`, `ui.confirm`, `ui.prompt`)
 ```javascript
 window.ConfigStudio.ui.toast('Настройки успешно сохранены', 'success', 'Синхронизация');
+
+// Замена window.confirm() — неблокирующая Promise-модалка ConfirmModal
+const ok = await window.ConfigStudio.ui.confirm({
+  title: 'Удалить сервис?',
+  message: 'Юнит будет остановлен и удалён из конфигурации.',
+  confirmText: 'Удалить',
+  variant: 'danger',
+});
+if (!ok) return;
+
+// Замена window.prompt() — PromptModal с поддержкой multiline и validate
+const widgetName = await window.ConfigStudio.ui.prompt({
+  title: 'Новый виджет',
+  label: 'Имя файла (без .yml)',
+  defaultValue: 'system-stats',
+  required: true,
+  validate: (val) => (/^[a-z0-9_-]+$/i.test(val) ? null : 'Допустимы только буквы, цифры, - и _'),
+});
+if (!widgetName) return;
+```
+
+### Поля ввода, формы, кнопки и копирование (`renderInput`, `renderTextarea`, `renderSearchInput`, `renderButton`, `renderCopyButton`, `renderFormField`)
+```javascript
+const search = window.ConfigStudio.ui.renderSearchInput(searchHost, {
+  placeholder: 'Поиск контейнеров...',
+  onChange: (q) => filterItems(q),
+});
+
+const tokenInput = window.ConfigStudio.ui.renderInput(inputHost, {
+  label: 'API Токен',
+  type: 'password',
+  peekable: true,
+  copyable: true,
+  onEnter: () => submitForm(),
+});
+
+const field = window.ConfigStudio.ui.renderFormField(fieldHost, {
+  label: 'Целевой сервер',
+  required: true,
+  hint: 'Выберите узел из инвентаря',
+});
+const dropdown = window.ConfigStudio.ui.renderDropdown(field.contentEl, { /* ... */ });
+
+const copyBtn = window.ConfigStudio.ui.renderCopyButton(copyHost, {
+  value: () => commandText,
+  label: 'Копировать',
+  variant: 'secondary',
+  size: 'sm',
+});
 ```
 
 ---
