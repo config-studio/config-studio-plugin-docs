@@ -670,6 +670,164 @@ export interface VanillaModalController {
   destroy: () => void;
 }
 
+export interface VanillaActionButton {
+  id?: string;
+  label?: string;
+  html?: string;
+  title?: string;
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  disabled?: boolean;
+  className?: string;
+  onClick?: () => void;
+}
+
+export interface VanillaBadgeSpec {
+  text: string;
+  variant?: 'success' | 'warning' | 'error' | 'info' | 'accent' | 'neutral';
+  size?: 'xs' | 'sm' | 'md';
+  className?: string;
+}
+
+export interface VanillaRichCell {
+  text?: string;
+  html?: string;
+  badge?: VanillaBadgeSpec;
+  statusDot?: {
+    status:
+      | 'online'
+      | 'connected'
+      | 'offline'
+      | 'disconnected'
+      | 'warning'
+      | 'warn'
+      | 'connecting'
+      | 'error'
+      | 'idle'
+      | 'neutral'
+      | 'green'
+      | 'amber'
+      | 'red'
+      | 'gray';
+    title?: string;
+    pulse?: boolean;
+    size?: 'xs' | 'sm' | 'md';
+  };
+  actions?: VanillaActionButton[];
+}
+
+export type VanillaCellValue = string | number | boolean | null | undefined | HTMLElement | VanillaRichCell;
+
+export interface VanillaTableSortState {
+  key: string;
+  direction: 'asc' | 'desc';
+}
+
+export interface VanillaTableColumn<T = any> {
+  key: string;
+  label: string;
+  labelHtml?: string;
+  align?: 'left' | 'center' | 'right';
+  width?: string | number;
+  hideBelow?: 'sm' | 'md' | 'lg';
+  sortable?: boolean;
+  sortValue?: (row: T) => string | number | null | undefined;
+  headerClassName?: string;
+  cellClassName?: string;
+  render?: (row: T, index: number) => VanillaCellValue;
+}
+
+export interface VanillaTableConfig<T = any> {
+  columns: VanillaTableColumn<T>[];
+  data: T[];
+  rowKey?: string | ((row: T, index: number) => string | number);
+  loading?: boolean;
+  loadingText?: string;
+  emptyTitle?: string;
+  emptyDescription?: string;
+  stickyHeader?: boolean;
+  dense?: boolean;
+  striped?: boolean;
+  bordered?: boolean;
+  maxHeight?: string | number;
+  minHeight?: string | number;
+  height?: string | number;
+  fillHeight?: boolean;
+  orientation?: 'vertical' | 'horizontal' | 'both';
+  horizontalWheel?: boolean;
+  selectable?: boolean;
+  selectedKeys?: Array<string | number>;
+  onSelectionChange?: (keys: Array<string | number>) => void;
+  isRowSelectable?: (row: T, index: number) => boolean;
+  defaultSort?: VanillaTableSortState | null;
+  onSortChange?: (sort: VanillaTableSortState | null) => void;
+  activeRowKey?: string | number | null;
+  highlightRow?: (row: T, index: number) => boolean;
+  rowClassName?: string | ((row: T, index: number) => string);
+  onRowClick?: (row: T, index: number) => void;
+  onRowDoubleClick?: (row: T, index: number) => void;
+  afterRender?: (rootEl: HTMLElement) => void;
+  className?: string;
+}
+
+export interface VanillaTableController<T = any> {
+  update: (partial: Partial<VanillaTableConfig<T>>) => void;
+  setRows: (data: T[]) => void;
+  setLoading: (loading: boolean) => void;
+  getSelectedKeys: () => Array<string | number>;
+  setSelectedKeys: (keys: Array<string | number>) => void;
+  getElement: () => HTMLElement;
+  destroy: () => void;
+}
+
+export interface VanillaListItem {
+  id?: string | number;
+  leading?: VanillaCellValue;
+  title?: string;
+  titleHtml?: string;
+  subtitle?: string;
+  subtitleHtml?: string;
+  meta?: string;
+  metaHtml?: string;
+  badges?: VanillaBadgeSpec[];
+  actions?: Array<Omit<VanillaActionButton, 'onClick'> & { onClick?: (item: VanillaListItem) => void }>;
+  footer?: string | HTMLElement | { html: string };
+  tone?: 'default' | 'accent' | 'success' | 'warning' | 'error';
+  active?: boolean;
+  interactive?: boolean;
+  disabled?: boolean;
+  className?: string;
+  onClick?: (item: VanillaListItem) => void;
+}
+
+export interface VanillaListConfig {
+  items: VanillaListItem[];
+  variant?: 'rows' | 'cards';
+  dense?: boolean;
+  bordered?: boolean;
+  scrollable?: boolean;
+  maxHeight?: string | number;
+  minHeight?: string | number;
+  height?: string | number;
+  fillHeight?: boolean;
+  orientation?: 'vertical' | 'horizontal' | 'both';
+  horizontalWheel?: boolean;
+  loading?: boolean;
+  loadingText?: string;
+  emptyTitle?: string;
+  emptyDescription?: string;
+  afterRender?: (rootEl: HTMLElement) => void;
+  className?: string;
+}
+
+export interface VanillaListController {
+  update: (partial: Partial<VanillaListConfig>) => void;
+  setItems: (items: VanillaListItem[]) => void;
+  setLoading: (loading: boolean) => void;
+  getElement: () => HTMLElement;
+  destroy: () => void;
+}
+
 export interface FleetServerNode {
   id: string;
   name: string;
@@ -696,6 +854,8 @@ export interface UIAPI {
   renderToggle(container: HTMLElement, config: VanillaToggleConfig): VanillaToggleController;
   renderScrollArea(container: HTMLElement, config?: VanillaScrollAreaConfig): VanillaScrollAreaController;
   renderModal(config: VanillaModalConfig): VanillaModalController;
+  renderTable<T = any>(container: HTMLElement, config: VanillaTableConfig<T>): VanillaTableController<T>;
+  renderList(container: HTMLElement, config: VanillaListConfig): VanillaListController;
 }
 
 export interface LogEntryItem {

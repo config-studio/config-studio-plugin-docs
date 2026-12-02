@@ -392,6 +392,33 @@ modal.bodyEl.innerHTML = '<div id="table-host"></div>';
 // Скролл-область (<ScrollArea>)
 const scroller = window.ConfigStudio.ui.renderScrollArea(scrollHost, { orientation: 'both' });
 scroller.contentEl.innerHTML = '<pre>...</pre>';
+
+// Унифицированная таблица (<Table> со ScrollArea, сортировкой, выбором строк и EmptyState)
+const tableCtrl = window.ConfigStudio.ui.renderTable(tableHost, {
+  columns: [
+    { key: 'name', label: 'Сервис', sortable: true },
+    { key: 'status', label: 'Статус', render: (r) => ({ badge: { text: r.status, variant: 'success' } }) },
+    { key: 'actions', label: 'Действия', align: 'right', render: (r) => ({ actions: [{ label: 'Рестарт', onClick: () => restart(r.id) }] }) }
+  ],
+  data: rows,
+  dense: true,
+  maxHeight: '55vh'
+});
+
+// Унифицированный список (<List variant="cards" | "rows">)
+const listCtrl = window.ConfigStudio.ui.renderList(listHost, {
+  variant: 'cards',
+  scrollable: true,
+  maxHeight: '45vh',
+  items: items.map((item) => ({
+    id: item.id,
+    leading: { statusDot: { status: 'online' } },
+    title: item.name,
+    subtitle: item.desc,
+    badges: [{ text: item.env, variant: 'accent' }],
+    actions: [{ label: 'Открыть', variant: 'secondary', onClick: () => openItem(item.id) }]
+  }))
+});
 ```
 
 ### Всплывающие тосты (`ui.toast`)
