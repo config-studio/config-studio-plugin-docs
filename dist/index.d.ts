@@ -1400,7 +1400,7 @@ declare global {
   }
 }
 
-/** Return the active ConfigStudio runtime bridge when running inside the Core sandbox. */
+/** Return the active ConfigStudio runtime bridge when running inside the Core sandbox or Node tests. */
 export declare function getCS(): ConfigStudioAPI | undefined;
 /** Return the ConfigStudio runtime bridge or throw when accessed outside Core. */
 export declare function requireCS(): ConfigStudioAPI;

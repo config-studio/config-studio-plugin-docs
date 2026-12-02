@@ -1,6 +1,8 @@
 function getCS() {
-  if (typeof window === "undefined") return void 0;
-  return window.ConfigStudio;
+  if (typeof window !== "undefined" && window.ConfigStudio) {
+    return window.ConfigStudio;
+  }
+  return globalThis.ConfigStudio;
 }
 function requireCS() {
   const cs = getCS();

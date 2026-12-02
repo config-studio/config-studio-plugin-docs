@@ -1,6 +1,6 @@
 {
   "name": "@config-studio/plugin-sdk",
-  "version": "2.3.18",
+  "version": "2.3.19",
   "description": "Shared TypeScript types and zero-dependency helpers for Config Studio plugins",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",

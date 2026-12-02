@@ -25,7 +25,7 @@ test('encodeUtf8Base64 and decodeUtf8Base64 preserve UTF-8 round-trip', () => {
   assert.equal(cjsSdk.decodeUtf8Base64(encoded), sample);
 });
 
-test('getCS and requireCS handle absent and present window.ConfigStudio', () => {
+test('getCS and requireCS handle absent, window, and globalThis ConfigStudio mocks', () => {
   assert.equal(cjsSdk.getCS(), undefined);
   assert.throws(() => cjsSdk.requireCS(), /not available/);
 
@@ -35,6 +35,13 @@ test('getCS and requireCS handle absent and present window.ConfigStudio', () => 
     assert.equal(cjsSdk.requireCS().getLanguage(), 'ru');
   } finally {
     delete globalThis.window;
+  }
+
+  globalThis.ConfigStudio = { getLanguage: () => 'en' };
+  try {
+    assert.equal(cjsSdk.getCS()?.getLanguage(), 'en');
+  } finally {
+    delete globalThis.ConfigStudio;
   }
 });
 

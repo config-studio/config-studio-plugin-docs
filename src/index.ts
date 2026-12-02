@@ -1,10 +1,12 @@
 /// <reference path="../types/config-studio.d.ts" />
 import type { ConfigStudioAPI } from '../types/config-studio';
 
-/** Return the active ConfigStudio runtime bridge when running inside the Core sandbox. */
+/** Return the active ConfigStudio runtime bridge when running inside the Core sandbox or Node tests. */
 export function getCS(): ConfigStudioAPI | undefined {
-  if (typeof window === 'undefined') return undefined;
-  return (window as unknown as { ConfigStudio?: ConfigStudioAPI }).ConfigStudio;
+  if (typeof window !== 'undefined' && window.ConfigStudio) {
+    return window.ConfigStudio;
+  }
+  return (globalThis as unknown as { ConfigStudio?: ConfigStudioAPI }).ConfigStudio;
 }
 
 /** Return the ConfigStudio runtime bridge or throw when accessed outside Core. */
